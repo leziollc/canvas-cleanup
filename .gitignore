@@ -1,0 +1,5 @@
+temp_downloads/
+temp_remediated/
+__pycache__/
+*.pyc
+.env
