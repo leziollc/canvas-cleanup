@@ -10,7 +10,28 @@ that are not in an exclusion list (e.g., course files) and are not images.
 
 import json
 
-API_TOKEN = "REMOVED_API_TOKEN"
+
+def load_dotenv(dotenv_path=".env"):
+    """Load environment variables from a .env file if present."""
+    if not os.path.exists(dotenv_path):
+        return
+    with open(dotenv_path, "r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, value = line.split("=", 1)
+            key = key.strip()
+            value = value.strip().strip('"').strip("'")
+            if key and key not in os.environ:
+                os.environ[key] = value
+
+
+load_dotenv()
+
+API_TOKEN = os.getenv("API_TOKEN")
+if not API_TOKEN:
+    raise RuntimeError("API_TOKEN must be set in the environment or .env file")
 BASE_URL = "https://gatech.instructure.com/api/v1"
 COURSE_ID = "551480"
 HEADERS = {"Authorization": f"Bearer {API_TOKEN}"}
